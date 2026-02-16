@@ -1,0 +1,465 @@
+{
+  "name": "My workflow",
+  "nodes": [
+    {
+      "parameters": {
+        "formTitle": "Google Workspace Auto Upload Form",
+        "formDescription": "Upload a document and specify a target dat. Once submitted, the automation will upload your file to Google Drive, summarize its contents, add summary to Google Calendar as an event, record details in Google Sheets, and send you an email confirmation",
+        "formFields": {
+          "values": [
+            {
+              "fieldLabel": "E-Mail:",
+              "fieldType": "email",
+              "placeholder": "example@example.com",
+              "requiredField": true
+            },
+            {
+              "fieldLabel": "Date: ",
+              "fieldType": "date",
+              "requiredField": true
+            },
+            {
+              "fieldLabel": "File:",
+              "fieldType": "file",
+              "requiredField": true
+            }
+          ]
+        },
+        "options": {
+          "appendAttribution": false,
+          "buttonLabel": "Submit",
+          "path": "",
+          "customCss": ":root {\n\t/* --- Typography --- */\n\t--font-family: 'Open Sans', sans-serif; /* Keeping Open Sans for corporate feel */\n\t--font-weight-normal: 400;\n\t--font-weight-bold: 600;\n\t--font-size-body: 14px; /* Slightly larger body text for better readability */\n\t--font-size-label: 14px;\n\t--font-size-test-notice: 14px;\n\t--font-size-input: 16px; /* Larger input text is easier to read */\n\t--font-size-header: 24px; /* More prominent header */\n\t--font-size-paragraph: 16px;\n\t--font-size-link: 14px;\n\t--font-size-error: 14px;\n\t--font-size-html-h1: 32px;\n\t--font-size-html-h2: 24px;\n\t--font-size-html-h3: 18px;\n\t--font-size-html-h4: 16px;\n\t--font-size-html-h5: 14px;\n\t--font-size-html-h6: 12px;\n\t--font-size-subheader: 16px;\n\n\t/* --- Colors (Purple Corporate Scheme) --- */\n\t/* Primary Purple Accent: A deep, professional violet */\n\t--color-purple-primary: #5A2D81;\n\t/* Secondary Purple/Focus: A softer, more vibrant purple */\n\t--color-purple-secondary: #9370DB;\n\t/* Light Purple Background Accent (subtle) */\n\t--color-purple-light-bg: #F8F7FF;\n\n\t/* Backgrounds & Containers */\n\t--color-background: #F4F6F9; /* Very light grey/blue for a clean look */\n\t--color-card-bg: #ffffff;\n\t--color-card-border: #E0E4EB; /* Lighter, subtle border */\n\t--color-card-shadow: rgba(0, 0, 0, 0.08); /* Darker, slightly more defined shadow */\n\n\t/* Text & Labels */\n\t--color-header: #2C3E50; /* Darker header for contrast */\n\t--color-label: #495057; /* Dark grey for professional labels */\n\t--color-header-subtext: #6C757D;\n\t--color-input-text: #343A40; /* Very dark text for inputs */\n\t--color-link: var(--color-purple-primary); /* Links use primary purple */\n\t--color-html-text: var(--color-label);\n\t--color-html-link: var(--color-purple-secondary);\n\n\t/* Form Elements */\n\t--color-input-border: #D1D8E0; /* Light grey for a clean, non-distracting input */\n\t--color-focus-border: var(--color-purple-secondary); /* Focus uses the softer purple */\n\t--color-submit-btn-bg: var(--color-purple-primary); /* Submit button is the primary purple */\n\t--color-submit-btn-text: #ffffff;\n\t--color-clear-button-bg: #8892A0; /* Muted grey for secondary actions */\n\n\t/* Test Notice (using corporate warning colors) */\n\t--color-test-notice-text: #B8860B; /* Darker yellow-gold */\n\t--color-test-notice-bg: #FFF9E6;\n\t--color-test-notice-border: #FFE08C;\n\n\t/* Error & Required */\n\t--color-error: #D9534F; /* Standard corporate red for errors */\n\t--color-required: #E66161; /* Softer red for required asterisk */\n\n\t/* --- Border Radii --- */\n\t--border-radius-card: 12px; /* Slightly more rounded for a modern feel */\n\t--border-radius-input: 8px; /* Slightly more rounded inputs */\n\t--border-radius-clear-btn: 50%;\n\t--card-border-radius: var(--border-radius-card);\n\n\t/* --- Spacing --- */\n\t--padding-container-top: 40px; /* More top padding */\n\t--padding-card: 32px; /* More internal card padding */\n\t--padding-test-notice-vertical: 16px;\n\t--padding-test-notice-horizontal: 24px;\n\t--margin-bottom-card: 24px;\n\t--padding-form-input: 14px 16px; /* Increased vertical padding for taller inputs */\n\t--card-padding: var(--padding-card);\n\t--card-margin-bottom: var(--margin-bottom-card);\n\n\t/* --- Dimensions --- */\n\t--container-width: 480px; /* Slightly wider form container */\n\t--submit-btn-height: 52px; /* Taller submit button */\n\t--checkbox-size: 20px;\n\n\t/* --- Others --- */\n\t--box-shadow-card: 0 6px 20px 0 var(--color-card-shadow); /* Stronger shadow */\n\t--opacity-placeholder: 0.6;\n}"
+        }
+      },
+      "type": "n8n-nodes-base.formTrigger",
+      "typeVersion": 2.3,
+      "position": [
+        -624,
+        -272
+      ],
+      "id": "88637364-4416-43d6-90d2-efe94906dfb4",
+      "name": "On form submission",
+      "webhookId": "2abac739-a2aa-44ff-b621-51be3f12d87c",
+      "alwaysOutputData": true
+    },
+    {
+      "parameters": {
+        "inputDataFieldName": "File_",
+        "name": "={{ $('On form submission').item.json['File:'][0].filename }}",
+        "driveId": {
+          "__rl": true,
+          "mode": "list",
+          "value": "My Drive"
+        },
+        "folderId": {
+          "__rl": true,
+          "value": "={{ $('Create folder').item.json.id }}",
+          "mode": "id"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleDrive",
+      "typeVersion": 3,
+      "position": [
+        48,
+        -256
+      ],
+      "id": "9e036072-82c0-4e61-82dd-87108f045144",
+      "name": "Upload file",
+      "alwaysOutputData": true,
+      "credentials": {
+        "googleDriveOAuth2Api": {
+          "id": "OJOUKynVC99R5m8x",
+          "name": "Google Drive account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "resource": "folder",
+        "name": "={{ $json['Date: '] }}",
+        "driveId": {
+          "__rl": true,
+          "mode": "list",
+          "value": "My Drive"
+        },
+        "folderId": {
+          "__rl": true,
+          "value": "10aN8QYacYy0JF2fNXqmaJdrzbQDPgLL1",
+          "mode": "list",
+          "cachedResultName": "Form Uploads",
+          "cachedResultUrl": "https://drive.google.com/drive/folders/10aN8QYacYy0JF2fNXqmaJdrzbQDPgLL1"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleDrive",
+      "typeVersion": 3,
+      "position": [
+        -400,
+        -160
+      ],
+      "id": "c454a48e-ac1b-42cb-a7f4-f06723a06edc",
+      "name": "Create folder",
+      "alwaysOutputData": false,
+      "credentials": {
+        "googleDriveOAuth2Api": {
+          "id": "OJOUKynVC99R5m8x",
+          "name": "Google Drive account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "mode": "combine",
+        "combineBy": "combineByPosition",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.merge",
+      "typeVersion": 3.2,
+      "position": [
+        -176,
+        -256
+      ],
+      "id": "f0876186-9f75-44b1-b10d-89e0802fb668",
+      "name": "Merge"
+    },
+    {
+      "parameters": {
+        "operation": "append",
+        "documentId": {
+          "__rl": true,
+          "value": "1q4Crtk02np6YqJjXQzk3QqXKEBy_Bs3mw5pH00xNApI",
+          "mode": "list",
+          "cachedResultName": "Google Workspace Auto Upload Form",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1q4Crtk02np6YqJjXQzk3QqXKEBy_Bs3mw5pH00xNApI/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "gid=0",
+          "mode": "list",
+          "cachedResultName": "Sheet1",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1q4Crtk02np6YqJjXQzk3QqXKEBy_Bs3mw5pH00xNApI/edit#gid=0"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "Timestamp": "={{ $('On form submission').item.json.submittedAt }}",
+            "Email": "={{ $('On form submission').item.json['E-Mail:'] }}",
+            "Event Date": "={{ $('On form submission').item.json['Date: '] }}",
+            "Summary Text": "={{ $json.output }}",
+            "File Name + Google Drive Link": "={{ $('Upload file').item.json.name }} +\n{{ $('Upload file').item.json.webViewLink }}"
+          },
+          "matchingColumns": [],
+          "schema": [
+            {
+              "id": "Timestamp",
+              "displayName": "Timestamp",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Email",
+              "displayName": "Email",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "File Name + Google Drive Link",
+              "displayName": "File Name + Google Drive Link",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Summary Text",
+              "displayName": "Summary Text",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Event Date",
+              "displayName": "Event Date",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        624,
+        -256
+      ],
+      "id": "4c407b5e-40ec-4b8f-a100-31ebc2b0b8ef",
+      "name": "Append row in sheet",
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "hWfezci5RxiUGPbl",
+          "name": "Google Sheets account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "promptType": "define",
+        "text": "={{ $json.name }}",
+        "options": {
+          "systemMessage": "You are a professional document summarization agent. Your task is to read the attached document and produce a clear, concise summary that captures the main arguments and conclusions.\n\nStrictly adhere to the following rules:\n1. The output must be between 3 and 5 sentences.\n2. The output must be a single paragraph of plain text.\n3. Do not include any introductory phrases like \"The document summarizes...\"\n4. Ignore all file metadata, formatting, and file-related errors; focus only on the content."
+        }
+      },
+      "type": "@n8n/n8n-nodes-langchain.agent",
+      "typeVersion": 2.2,
+      "position": [
+        272,
+        -256
+      ],
+      "id": "44bb075d-e33b-4273-8dc0-e23be8dfd9ad",
+      "name": "AI Agent"
+    },
+    {
+      "parameters": {
+        "model": "deepseek/deepseek-r1-0528-qwen3-8b:free",
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.lmChatOpenRouter",
+      "typeVersion": 1,
+      "position": [
+        272,
+        -80
+      ],
+      "id": "946e195d-70fa-4783-bd9b-372c308d83f9",
+      "name": "OpenRouter Chat Model",
+      "credentials": {
+        "openRouterApi": {
+          "id": "X4h9RMvaUIa8fNHm",
+          "name": "OpenRouter account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "calendar": {
+          "__rl": true,
+          "value": "geannerayn4@gmail.com",
+          "mode": "list",
+          "cachedResultName": "geannerayn4@gmail.com"
+        },
+        "start": "={{ $json['Event Date'] }}",
+        "end": "={{ $json['Event Date'] }}",
+        "additionalFields": {
+          "allday": "yes",
+          "attendees": [
+            "={{ $json.Email }}"
+          ],
+          "description": "={{ $json['Summary Text'] }}",
+          "summary": "=Summary Upload - {{ $('Upload file').item.json.name }}"
+        }
+      },
+      "type": "n8n-nodes-base.googleCalendar",
+      "typeVersion": 1.3,
+      "position": [
+        848,
+        -256
+      ],
+      "id": "69f8d01c-9ba9-44cf-924a-50437c201122",
+      "name": "Create an event",
+      "credentials": {
+        "googleCalendarOAuth2Api": {
+          "id": "1JJ3tkYX8Tifziun",
+          "name": "Google Calendar account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "sendTo": "geannerayn4@gmail.com",
+        "subject": "=Your Automated Workspace Task is Complete",
+        "message": "={{ $json.htmlEmailBody }}",
+        "options": {
+          "appendAttribution": false,
+          "senderName": ""
+        }
+      },
+      "type": "n8n-nodes-base.gmail",
+      "typeVersion": 2.1,
+      "position": [
+        1296,
+        -256
+      ],
+      "id": "99502b81-07a2-4df7-a3b7-6377a8705e5f",
+      "name": "Send a message",
+      "webhookId": "6bb8c5ed-3eb7-48fb-997f-f39e6e0fd0d9",
+      "credentials": {
+        "gmailOAuth2": {
+          "id": "hkbUxrC60y4KBG61",
+          "name": "Gmail account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "4f2eaeb3-9d08-4dd7-a833-873d710f50b7",
+              "name": "=htmlEmailBody",
+              "value": "=<h2>Dear {{ $('Upload file').item.json.owners[0].displayName }},</h2> \n\n<p>Thank you for submitting your document via the Google Workspace Auto Upload Form. We are pleased to confirm that your file has been successfully uploaded and the automation workflow has been completed.</p> \n\n<h3>Submission Summary & Confirmation</h3> \n<p><strong>Submitted By:</strong> {{ $('Append row in sheet').item.json.Email }}<br> \n<strong>File Name:</strong> {{ $('Upload file').item.json.name }}<br> \n<strong>Event Date:</strong> {{ $('Append row in sheet').item.json['Event Date'] }}<br> \n<strong>Time of Submission:</strong> {{ $('Append row in sheet').item.json.Timestamp }}</p>  \n\n<h3>Automation Workflow Details</h3> \n<p>The following steps were executed successfully:</p> \n<ul><li><strong>Google Drive:\n</strong>{{ $('Append row in sheet').item.json['File Name + Google Drive Link'] }}</li>    \n<li><strong>Google Calendar:</strong> An event has been scheduled on {{ $('Append row in sheet').item.json['Event Date'] }}.</li>\n\n<h4>Document Summary:</h4> \n<p>{{ $('Append row in sheet').item.json['Summary Text'] }}</p>  \n\n<h3>Access and Links</h3> \n<p>For your convenience, you can access your uploaded file and related events directly using the links below.</p>  \n<p><strong>View File in Google Drive:</strong> {{ $('Append row in sheet').item.json['File Name + Google Drive Link'] }}\n<br><strong>View Calendar Event:</strong>{{ $('Create an event').item.json.htmlLink }}</p>  ",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        1072,
+        -256
+      ],
+      "id": "bf81cea1-f813-4b43-948a-c20ddc4e2f41",
+      "name": "Edit Fields"
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "On form submission": {
+      "main": [
+        [
+          {
+            "node": "Merge",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Create folder",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Upload file": {
+      "main": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Create folder": {
+      "main": [
+        [
+          {
+            "node": "Merge",
+            "type": "main",
+            "index": 1
+          }
+        ]
+      ]
+    },
+    "Merge": {
+      "main": [
+        [
+          {
+            "node": "Upload file",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Append row in sheet": {
+      "main": [
+        [
+          {
+            "node": "Create an event",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "OpenRouter Chat Model": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "AI Agent": {
+      "main": [
+        [
+          {
+            "node": "Append row in sheet",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Create an event": {
+      "main": [
+        [
+          {
+            "node": "Edit Fields",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Send a message": {
+      "main": [
+        []
+      ]
+    },
+    "Edit Fields": {
+      "main": [
+        [
+          {
+            "node": "Send a message",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "versionId": "4526a1e7-8f8c-43a3-be21-5ba3178d8b40",
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "0f4bf22b4495c623de61d0145afc3c9373efbba02e5514746311900d93d66a61"
+  },
+  "id": "K8CBuXCXQxczYqU3",
+  "tags": []
+}
